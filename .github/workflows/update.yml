@@ -1,0 +1,39 @@
+# Commits the formula of the latest samestroke/cli release. The tap fetches it, so the CLI's
+# repository needs no secret that can write here.
+
+name: Update
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch the formula
+        run: |
+          mkdir -p Formula
+          gh release download -R samestroke/cli -p samestroke.rb -D Formula --clobber
+          ruby -c Formula/samestroke.rb
+      - name: Commit it when it changed
+        run: |
+          git add Formula/samestroke.rb
+          git diff --cached --quiet && exit 0
+          version=$(sed -n 's/^ *version "\(.*\)"$/\1/p' Formula/samestroke.rb)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "samestroke ${version}"
+          git push
