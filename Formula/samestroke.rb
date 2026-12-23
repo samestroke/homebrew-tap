@@ -1,25 +1,25 @@
 class Samestroke < Formula
-  desc "Generates PlantUML class diagrams from source code"
+  desc "Generates PlantUML class diagrams from source code, and pushes the diagrams of a repository to Samestroke"
   homepage "https://samestroke.com"
-  version "0.6.1"
+  version "0.7.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/samestroke/cli/releases/download/v0.6.1/samestroke-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "393cb0905221f74cb4bbe6785582714f35d90c627d792aec187cda5884046b1d"
+      url "https://github.com/samestroke/cli/releases/download/v0.7.0/samestroke-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "eb3ca136ab97280411bf1b83a0e28536dab26b6d8129f21ed3c3a20ea4c177bc"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/samestroke/cli/releases/download/v0.6.1/samestroke-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "95883461d0ab7ca8f6525d303d89054ef0a11ce45f2239357893edba510d2d07"
+      url "https://github.com/samestroke/cli/releases/download/v0.7.0/samestroke-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "d4373e5713db1e6ad3db51f00e5d0637937bc3a93f07f7b7bafb2f00d8ef548b"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/samestroke/cli/releases/download/v0.6.1/samestroke-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "3792aa4a923f9c1c76af75250734c41333e1900a5f94c5903c56c9f9584b738c"
+      url "https://github.com/samestroke/cli/releases/download/v0.7.0/samestroke-cli-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "73f5ba92e0bba88f97184eb98b20eabfec36874be91b381a495bfd773521f27c"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/samestroke/cli/releases/download/v0.6.1/samestroke-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "f03e35689b4b62230ceb8d4155bdd40fc4c4be1eaa9acdec67feded6331be77c"
+      url "https://github.com/samestroke/cli/releases/download/v0.7.0/samestroke-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "c89a40e38bc849372703426215a4ec55c62ea2b4e59f1177c75fa9d30f7e8791"
     end
   end
   license "MIT"
